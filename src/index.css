@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  --parchment-bg: #efe4cc;
+  --parchment-light: #faf5e8;
+  --parchment-dark: #dfd0af;
+  --ink-primary: #2c2117;
+  --ink-secondary: #5c4938;
+  --accent-terracotta: #c2512d;
+  --accent-sea: #2a7886;
+  --accent-gold: #c99738;
+  --accent-forest: #3e6b48;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  background-color: var(--parchment-bg);
+  color: var(--ink-primary);
+}
+
+.font-display-zh {
+  font-family: "ZCOOL XiaoWei", "Noto Serif SC", serif;
+}
+
+.font-hand-zh {
+  font-family: "Ma Shan Zheng", "Kaiti SC", cursive, serif;
+}
+
+.font-nautical-en {
+  font-family: "Cinzel Decorative", "Cormorant Garamond", Georgia, serif;
+}
+
+/* Subtle vintage paper grain & vignette overlay */
+.parchment-vignette {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(82, 56, 28, 0.22) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(130, 98, 60, 0.018) 0px,
+      rgba(130, 98, 60, 0.018) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+/* Custom scrollbar for travel journal drawer */
+.journal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.journal-scroll::-webkit-scrollbar-track {
+  background: rgba(190, 168, 130, 0.2);
+}
+.journal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(110, 84, 54, 0.45);
+  border-radius: 999px;
+}
+
+/* MapLibre popup & marker cleanup */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(250, 245, 232, 0.72) !important;
+  color: #6d5843 !important;
+  border-radius: 6px 0 0 0;
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+.animate-bob {
+  animation: gentle-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.checkpoint-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
